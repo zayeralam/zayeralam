@@ -63,6 +63,15 @@ Currently figuring things out, one project at a time.
   </tr>
 </table>
 
+## Recent activity
+
+<div align="center">
+  <a href="https://github.com/zayeralam?tab=activity">
+    <img src="https://raw.githubusercontent.com/zayeralam/zayeralam/output/recent-activity.svg" width="100%" alt="Automatically refreshed recent public GitHub activity" />
+  </a>
+  <sub>Public events · refreshed every 6 hours</sub>
+</div>
+
 ## Open source
 
 I’m learning by reading real codebases, understanding how projects are maintained, and contributing where I can.
