@@ -12,7 +12,7 @@
 
 <br/><br/>
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=zayeralam&bg_color=00000000&color=8b8b8b&line=777777&point=c0c0c0&area=true&hide_border=true&custom_title=Contribution%20Activity" width="100%" alt="Live GitHub contribution activity graph" />
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=zayeralam&bg_color=00000000&color=39d353&line=26a641&point=39d353&area=true&hide_border=true&custom_title=Contribution%20Activity" width="100%" alt="Live GitHub contribution activity graph" />
 
 </div>
 
