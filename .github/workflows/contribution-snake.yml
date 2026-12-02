@@ -21,13 +21,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Generate green contribution animations
+      - name: Generate fully green contribution grids
         uses: Platane/snk@v3
         with:
           github_user_name: zayeralam
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=%2339d353&color_dots=%230e4429,%23006d32,%2326a641,%2339d353,%2339d353
-            dist/github-contribution-grid-snake-dark.svg?color_snake=%2339d353&color_dots=%230e4429,%23006d32,%2326a641,%2339d353,%2339d353
+            dist/github-contribution-grid-snake.svg?color_snake=%23ffffff&color_dots=%23006d32,%23006d32,%23006d32,%23006d32,%23006d32
+            dist/github-contribution-grid-snake-dark.svg?color_snake=%23ffffff&color_dots=%23006d32,%23006d32,%23006d32,%23006d32,%23006d32
 
       - name: Publish generated SVGs
         uses: peaceiris/actions-gh-pages@v4
