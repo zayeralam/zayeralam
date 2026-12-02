@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110c">
+  <meta name="description" content="An interactive, animated view of zayeralam's real GitHub contribution activity.">
+  <title>Contribution Map · zayeralam</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07110c;
+      --panel: rgba(13, 25, 17, .78);
+      --panel-border: rgba(105, 235, 143, .16);
+      --text: #e8f5eb;
+      --muted: #91a99a;
+      --green: #39d353;
+      --green-bright: #8cffaa;
+      --grid-glow: rgba(57, 211, 83, .16);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(32, 135, 63, .25), transparent 48%),
+        radial-gradient(ellipse at 92% 58%, rgba(19, 105, 48, .12), transparent 34%),
+        linear-gradient(155deg, #07110c 0%, #09150e 48%, #060d09 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: grid;
+      place-items: center;
+      padding: clamp(22px, 5vw, 64px) 18px;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image: radial-gradient(rgba(171, 255, 191, .34) .6px, transparent .6px);
+      background-size: 22px 22px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+    .shell { width: min(1120px, 100%); position: relative; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #a5d9b2;
+      font: 650 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(57, 211, 83, .9), 0 0 26px rgba(57, 211, 83, .42);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    h1 {
+      margin: 18px 0 10px;
+      font-size: clamp(34px, 6vw, 62px);
+      line-height: .98;
+      letter-spacing: -.065em;
+      font-weight: 720;
+    }
+    h1 span {
+      color: transparent;
+      background: linear-gradient(100deg, #eaffef 0%, #91f6aa 48%, #39d353 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+    .intro {
+      max-width: 650px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(14px, 1.8vw, 16px);
+      line-height: 1.75;
+    }
+    .map-card {
+      position: relative;
+      margin-top: clamp(28px, 5vw, 48px);
+      padding: clamp(16px, 3.4vw, 32px);
+      overflow: hidden;
+      border: 1px solid var(--panel-border);
+      border-radius: 22px;
+      background:
+        linear-gradient(135deg, rgba(31, 74, 43, .19), transparent 42%),
+        var(--panel);
+      box-shadow:
+        0 28px 90px rgba(0, 0, 0, .38),
+        inset 0 1px 0 rgba(220, 255, 228, .07),
+        0 0 55px rgba(33, 160, 67, .08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .map-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background: linear-gradient(115deg, rgba(143, 255, 169, .06), transparent 34%, transparent 70%, rgba(57, 211, 83, .045));
+    }
+    .card-head, .card-foot {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .card-head { margin-bottom: 22px; }
+    .card-title { font-size: 13px; font-weight: 650; letter-spacing: .02em; }
+    .live-label {
+      display: inline-flex; align-items: center; gap: 7px;
+      color: #a7e9b7; font: 600 10px ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: .1em; text-transform: uppercase;
+    }
+    .live-label::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 10px var(--green);
+    }
+    .map-stage {
+      position: relative;
+      isolation: isolate;
+      border: 1px solid rgba(102, 220, 132, .12);
+      border-radius: 14px;
+      padding: clamp(12px, 2vw, 22px);
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(33, 122, 57, .14), transparent 70%),
+        rgba(2, 10, 5, .42);
+      box-shadow: inset 0 0 34px rgba(26, 150, 60, .075);
+    }
+    .map-stage::after {
+      content: "";
+      position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(57, 211, 83, .035), transparent);
+      transform: translateX(-100%);
+      animation: scan 8s ease-in-out infinite;
+    }
+    .map-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 90px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 5px rgba(57, 211, 83, .12)) drop-shadow(0 0 15px rgba(57, 211, 83, .09));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    #liquid {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .22s ease;
+    }
+    .map-stage.is-active #liquid { opacity: 1; }
+    .card-foot { margin-top: 18px; color: #819b89; font-size: 11px; }
+    .legend { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .legend i {
+      display: block; width: 9px; height: 9px; border-radius: 2px;
+      background: #12351d; border: 1px solid rgba(137, 255, 164, .08);
+    }
+    .legend i:nth-of-type(2) { background: #08752e; }
+    .legend i:nth-of-type(3) { background: #16a344; }
+    .legend i:nth-of-type(4) { background: #39d353; }
+    .legend i:nth-of-type(5) { background: #8cffaa; box-shadow: 0 0 8px rgba(140, 255, 170, .3); }
+    .hint { color: #a0b9a7; }
+    .footer {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      margin-top: 22px; color: #789080; font-size: 12px;
+    }
+    a { color: #a6edb5; text-decoration: none; transition: color .2s ease; }
+    a:hover { color: #e3ffe9; }
+    a:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 4px; border-radius: 3px; }
+    @keyframes pulse { 50% { opacity: .55; transform: scale(.82); } }
+    @keyframes scan { 0%, 25% { transform: translateX(-100%); } 70%, 100% { transform: translateX(100%); } }
+    @media (max-width: 620px) {
+      body { padding-inline: 12px; }
+      .map-card { border-radius: 17px; }
+      .card-foot, .footer { align-items: flex-start; flex-direction: column; }
+      .hint { line-height: 1.5; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> GitHub · Contribution activity</div>
+    <h1>A year in <span>green.</span></h1>
+    <p class="intro">Every square represents real contribution activity. Move your cursor across the map to send a soft liquid-glass ripple through the grid.</p>
+
+    <section class="map-card" aria-label="Interactive GitHub contribution map">
+      <div class="card-head">
+        <span class="card-title">zayeralam / contribution map</span>
+        <span class="live-label">Live interaction</span>
+      </div>
+      <div class="map-stage" id="mapStage">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zayeralam/zayeralam/output/contribution-fx-dark.svg">
+          <img class="map-image" src="https://raw.githubusercontent.com/zayeralam/zayeralam/output/contribution-fx.svg" alt="Animated contribution calendar showing real GitHub contribution levels for zayeralam" draggable="false">
+        </picture>
+        <canvas id="liquid" aria-hidden="true"></canvas>
+      </div>
+      <div class="card-foot">
+        <span class="hint">Move across the squares · the glow follows your pointer</span>
+        <span class="legend" aria-label="Contribution intensity legend">
+          Less <i></i><i></i><i></i><i></i><i></i> More
+        </span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Real contribution data · refreshed by the existing GitHub Actions workflow</span>
+      <a href="https://github.com/zayeralam">Back to GitHub profile ↗</a>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const stage = document.getElementById("mapStage");
+      const canvas = document.getElementById("liquid");
+      const context = canvas.getContext("2d", { alpha: true });
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      if (!context || reduceMotion || !finePointer) return;
+
+      let width = 0;
+      let height = 0;
+      let pointer = null;
+      let frame = 0;
+      let lastRippleAt = 0;
+      const ripples = [];
+      const maxRipples = 18;
+
+      function resize() {
+        const rect = stage.getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+
+      function addRipple(x, y, strength) {
+        ripples.push({ x, y, radius: 3, alpha: Math.min(.62, .28 + strength * .28), speed: 1.25 + strength * .45 });
+        if (ripples.length > maxRipples) ripples.shift();
+      }
+
+      function draw() {
+        context.clearRect(0, 0, width, height);
+        if (pointer) {
+          const glow = context.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 118);
+          glow.addColorStop(0, "rgba(131,255,164,.22)");
+          glow.addColorStop(.28, "rgba(57,211,83,.12)");
+          glow.addColorStop(1, "rgba(57,211,83,0)");
+          context.fillStyle = glow;
+          context.fillRect(pointer.x - 118, pointer.y - 118, 236, 236);
+
+          context.save();
+          context.globalCompositeOperation = "screen";
+          context.shadowColor = "rgba(109,255,148,.9)";
+          context.shadowBlur = 20;
+          context.strokeStyle = "rgba(179,255,197,.72)";
+          context.lineWidth = 1.15;
+          context.beginPath();
+          context.arc(pointer.x, pointer.y, 10, 0, Math.PI * 2);
+          context.stroke();
+          context.shadowBlur = 0;
+          context.fillStyle = "rgba(210,255,220,.28)";
+          context.beginPath();
+          context.arc(pointer.x, pointer.y, 3.2, 0, Math.PI * 2);
+          context.fill();
+          context.restore();
+        }
+
+        context.save();
+        context.globalCompositeOperation = "screen";
+        for (let index = ripples.length - 1; index >= 0; index -= 1) {
+          const ripple = ripples[index];
+          ripple.radius += ripple.speed;
+          ripple.alpha *= .972;
+          context.beginPath();
+          context.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
+          context.strokeStyle = "rgba(103,255,143," + ripple.alpha.toFixed(3) + ")";
+          context.lineWidth = Math.max(.45, 1.5 - ripple.radius / 90);
+          context.shadowColor = "rgba(57,211,83,.7)";
+          context.shadowBlur = 12;
+          context.stroke();
+          if (ripple.alpha < .025 || ripple.radius > 150) ripples.splice(index, 1);
+        }
+        context.restore();
+
+        if (pointer || ripples.length) frame = window.requestAnimationFrame(draw);
+        else {
+          frame = 0;
+          stage.classList.remove("is-active");
+        }
+      }
+
+      function start() {
+        if (!frame) frame = window.requestAnimationFrame(draw);
+        stage.classList.add("is-active");
+      }
+
+      stage.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+        const rect = stage.getBoundingClientRect();
+        pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+        addRipple(pointer.x, pointer.y, 1);
+        start();
+      });
+
+      stage.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+        const rect = stage.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        const previous = pointer;
+        pointer = { x, y };
+        const now = performance.now();
+        if (previous && now - lastRippleAt > 52) {
+          const distance = Math.hypot(x - previous.x, y - previous.y);
+          if (distance > 5) {
+            addRipple(x, y, Math.min(1.5, distance / 34));
+            lastRippleAt = now;
+          }
+        }
+        start();
+      });
+
+      stage.addEventListener("pointerleave", () => {
+        pointer = null;
+        start();
+      });
+
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(resize).observe(stage);
+      } else {
+        window.addEventListener("resize", resize, { passive: true });
+      }
+      resize();
+    })();
+  </script>
+</body>
+</html>
