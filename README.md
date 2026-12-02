@@ -123,23 +123,22 @@ Worked on support for the `vfmadd` and `vfmaddsub` builtins in ClangIR's X86 sup
 <div align="center">
 
 <a href="https://github.com/zayeralam?tab=overview#contributions-calendar">
-  <img src="https://ghchart.rshah.org/7D8590/zayeralam" width="100%" alt="GitHub contribution calendar — open the native profile for interactive day details"/>
+  <img src="https://raw.githubusercontent.com/zayeralam/zayeralam/profile-assets/assets/contribution-graph.gif" width="100%" alt="Animated GitHub contribution calendar generated daily from real contribution data. Click to inspect the native interactive contribution history."/>
 </a>
 
 <p>
-  <a href="https://github.com/zayeralam?tab=overview"><img src="https://img.shields.io/badge/Explore-Interactive%20contribution%20history-343A40?style=flat-square&logo=github&logoColor=white" alt="Open interactive contribution history"/></a>
-  <a href="https://github.com/zayeralam?tab=repositories"><img src="https://img.shields.io/badge/Explore-Public%20repositories-343A40?style=flat-square&logo=github&logoColor=white" alt="Open public repositories"/></a>
-  <a href="https://github.com/zayeralam?tab=achievements"><img src="https://img.shields.io/badge/View-Official%20achievements-343A40?style=flat-square&logo=github&logoColor=white" alt="View official GitHub achievements"/></a>
+  <a href="https://github.com/zayeralam?tab=overview"><img src="https://img.shields.io/badge/OPEN-Interactive%20contribution%20history-343A40?style=flat-square&logo=github&logoColor=white" alt="Open interactive contribution history"/></a>
+  <a href="https://github.com/zayeralam?tab=achievements"><img src="https://img.shields.io/badge/VIEW-Official%20achievements-343A40?style=flat-square&logo=github&logoColor=white" alt="View official GitHub achievements"/></a>
 </p>
 
 <a href="https://github.com/zayeralam">
-  <img src="https://img.shields.io/github/followers/zayeralam?label=followers&style=flat-square&color=343A40&logo=github" alt="Live GitHub followers"/>
+  <img src="https://img.shields.io/github/followers/zayeralam?label=followers&style=flat-square&color=343A40&logo=github" alt="GitHub followers"/>
 </a>
 <a href="https://github.com/zayeralam?tab=repositories">
-  <img src="https://img.shields.io/github/stars/zayeralam?label=total%20stars&style=flat-square&color=343A40&logo=github" alt="Live GitHub repository stars"/>
+  <img src="https://img.shields.io/github/stars/zayeralam?label=repository%20stars&style=flat-square&color=343A40&logo=github" alt="GitHub repository stars"/>
 </a>
 
-<sub>Contribution image and counters are refreshed by external services and may be cached. GitHub's native profile is the source of truth for interactive contribution details and official achievements.</sub>
+<sub>Animated calendar is regenerated daily from GitHub's contribution calendar. Click it for GitHub's native day-by-day interactive details.</sub>
 
 </div>
 
