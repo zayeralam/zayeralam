@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07130c">
+  <meta name="description" content="An interactive, animated view of Zayer Alam's real GitHub contribution activity.">
+  <title>Contribution Map — Zayer Alam</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --green: #39d353;
+      --green-bright: #7dff9a;
+      --surface: rgba(10, 22, 15, .82);
+      --muted: #9db5a3;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: #050b07; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: clamp(18px, 4vw, 56px);
+      overflow-x: hidden;
+      color: #eaffed;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(25, 115, 52, .22), transparent 48%),
+        radial-gradient(ellipse at 8% 82%, rgba(24, 94, 48, .14), transparent 38%),
+        linear-gradient(145deg, #050b07 0%, #08130c 52%, #030805 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .shell { width: min(1120px, 100%); }
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin: 0 2px 18px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .status { display: inline-flex; align-items: center; gap: 9px; }
+    .status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(57, 211, 83, .9), 0 0 26px rgba(57, 211, 83, .55);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 6vw, 64px);
+      line-height: .98;
+      letter-spacing: -.065em;
+      font-weight: 650;
+      text-wrap: balance;
+    }
+    h1 span {
+      color: var(--green-bright);
+      text-shadow: 0 0 32px rgba(57, 211, 83, .22);
+    }
+    .intro {
+      max-width: 650px;
+      margin: 16px 0 30px;
+      color: #a7b9ab;
+      font-size: clamp(14px, 1.7vw, 16px);
+      line-height: 1.7;
+    }
+    .frame {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(16px, 3vw, 30px);
+      border: 1px solid rgba(113, 255, 147, .22);
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(20, 49, 29, .72), rgba(5, 14, 8, .9) 58%),
+        var(--surface);
+      box-shadow:
+        0 28px 100px rgba(0, 0, 0, .48),
+        0 0 0 1px rgba(57, 211, 83, .06) inset,
+        0 0 55px rgba(25, 180, 70, .09);
+      animation: frame-breathe 7s ease-in-out infinite;
+    }
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 12%, rgba(112, 255, 145, .13) 42%, transparent 62%);
+      transform: translateX(-110%);
+      animation: sheen 9s ease-in-out infinite;
+    }
+    .graph-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, .14);
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+    .graph-wrap picture, .graph-wrap img { display: block; width: 100%; }
+    .graph-wrap img {
+      position: relative;
+      z-index: 0;
+      height: auto;
+      filter: saturate(1.48) contrast(1.06) brightness(1.06);
+      transform: translateZ(0);
+    }
+    #ripple-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .glass-lens {
+      position: absolute;
+      z-index: 3;
+      width: clamp(86px, 11vw, 142px);
+      aspect-ratio: 1;
+      left: 0;
+      top: 0;
+      border: 1px solid rgba(204, 255, 216, .64);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(.72);
+      background:
+        radial-gradient(circle at 34% 28%, rgba(235, 255, 240, .28), transparent 35%),
+        radial-gradient(circle, rgba(63, 255, 111, .16), rgba(21, 155, 65, .08) 58%, transparent 72%);
+      box-shadow:
+        0 0 24px rgba(57, 211, 83, .26),
+        0 0 54px rgba(57, 211, 83, .16),
+        inset 0 0 22px rgba(225, 255, 232, .12);
+      backdrop-filter: blur(2px) saturate(1.9);
+      -webkit-backdrop-filter: blur(2px) saturate(1.9);
+      transition: opacity .22s ease, transform .22s ease;
+    }
+    .graph-wrap.is-active .glass-lens {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      color: #9eb4a3;
+      font-size: 12px;
+    }
+    .legend { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: #0e4429;
+      box-shadow: 0 0 10px rgba(57, 211, 83, .18);
+    }
+    .legend i:nth-child(2) { background: #006d32; }
+    .legend i:nth-child(3) { background: #26a641; }
+    .legend i:nth-child(4) { background: #39d353; }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-top: 22px;
+      color: #819687;
+      font-size: 12px;
+    }
+    a { color: #a6ffb8; text-decoration: none; }
+    a:hover { color: #fff; text-shadow: 0 0 16px rgba(57, 211, 83, .6); }
+    @keyframes pulse { 50% { opacity: .55; box-shadow: 0 0 5px rgba(57,211,83,.5); } }
+    @keyframes frame-breathe {
+      0%, 100% { box-shadow: 0 28px 100px rgba(0,0,0,.48), 0 0 0 1px rgba(57,211,83,.06) inset, 0 0 42px rgba(25,180,70,.07); }
+      50% { box-shadow: 0 28px 100px rgba(0,0,0,.48), 0 0 0 1px rgba(95,255,133,.13) inset, 0 0 66px rgba(25,180,70,.15); }
+    }
+    @keyframes sheen {
+      0%, 65% { transform: translateX(-110%); }
+      88%, 100% { transform: translateX(110%); }
+    }
+    @media (max-width: 640px) {
+      .topline, .footer { align-items: flex-start; flex-direction: column; }
+      .frame { border-radius: 17px; }
+      .graph-wrap { cursor: default; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topline">
+      <span>GitHub · Contribution activity</span>
+      <span class="status">Live visual experience</span>
+    </div>
+    <h1>Consistency, in <span>green.</span></h1>
+    <p class="intro">A closer look at my GitHub contribution history. Move your cursor across the map to reveal the liquid-glass light field and ripple trails.</p>
+
+    <section class="frame" aria-label="Interactive GitHub contribution map">
+      <div class="graph-wrap" id="graph-wrap">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zayeralam/zayeralam/output/contribution-fx-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zayeralam/zayeralam/output/contribution-fx.svg">
+          <img src="https://raw.githubusercontent.com/zayeralam/zayeralam/output/contribution-fx.svg" alt="Animated contribution map showing real GitHub activity" loading="eager">
+        </picture>
+        <canvas id="ripple-canvas" aria-hidden="true"></canvas>
+        <div class="glass-lens" id="glass-lens" aria-hidden="true"></div>
+      </div>
+      <div class="meta">
+        <span>Actual contribution activity · automatically refreshed by GitHub Actions</span>
+        <span class="legend" aria-label="Contribution intensity legend">Less <i></i><i></i><i></i><i></i> More</span>
+      </div>
+    </section>
+
+    <div class="footer">
+      <span>Designed with a little extra green.</span>
+      <a href="https://github.com/zayeralam?tab=contributions">Open native GitHub contribution history ↗</a>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const wrapper = document.getElementById("graph-wrap");
+      const canvas = document.getElementById("ripple-canvas");
+      const lens = document.getElementById("glass-lens");
+      const context = canvas.getContext("2d");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const ripples = [];
+      let pointer = { x: 0, y: 0 };
+      let active = false;
+      let frame = 0;
+      let lastRipple = 0;
+      let width = 0;
+      let height = 0;
+      let pixelRatio = 1;
+
+      function resizeCanvas() {
+        const bounds = wrapper.getBoundingClientRect();
+        width = bounds.width;
+        height = bounds.height;
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * pixelRatio);
+        canvas.height = Math.round(height * pixelRatio);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      }
+
+      function addRipple(x, y, now) {
+        if (now - lastRipple < 115) return;
+        lastRipple = now;
+        ripples.push({ x, y, radius: 5, alpha: .72, speed: 2.15 });
+        if (ripples.length > 16) ripples.shift();
+      }
+
+      function draw() {
+        context.clearRect(0, 0, width, height);
+        for (let index = ripples.length - 1; index >= 0; index -= 1) {
+          const ripple = ripples[index];
+          ripple.radius += ripple.speed;
+          ripple.alpha *= .974;
+          context.beginPath();
+          context.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
+          context.strokeStyle = "rgba(112, 255, 151, " + ripple.alpha + ")";
+          context.lineWidth = Math.max(1, 2.2 - ripple.radius / 95);
+          context.shadowBlur = 16;
+          context.shadowColor = "rgba(57, 211, 83, " + ripple.alpha + ")";
+          context.stroke();
+          if (ripple.alpha < .035) ripples.splice(index, 1);
+        }
+        context.shadowBlur = 0;
+
+        if (active) {
+          const glow = context.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 110);
+          glow.addColorStop(0, "rgba(119, 255, 151, .20)");
+          glow.addColorStop(.34, "rgba(57, 211, 83, .10)");
+          glow.addColorStop(1, "rgba(57, 211, 83, 0)");
+          context.fillStyle = glow;
+          context.fillRect(pointer.x - 110, pointer.y - 110, 220, 220);
+        }
+
+        if (active || ripples.length > 0) {
+          frame = window.requestAnimationFrame(draw);
+        } else {
+          frame = 0;
+        }
+      }
+
+      function startDrawing() {
+        if (!frame && !reducedMotion) frame = window.requestAnimationFrame(draw);
+      }
+
+      wrapper.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "touch" || reducedMotion) return;
+        active = true;
+        wrapper.classList.add("is-active");
+      });
+
+      wrapper.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch" || reducedMotion) return;
+        const bounds = wrapper.getBoundingClientRect();
+        pointer = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+        lens.style.left = pointer.x + "px";
+        lens.style.top = pointer.y + "px";
+        addRipple(pointer.x, pointer.y, performance.now());
+        startDrawing();
+      });
+
+      wrapper.addEventListener("pointerleave", () => {
+        active = false;
+        wrapper.classList.remove("is-active");
+        startDrawing();
+      });
+
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(resizeCanvas).observe(wrapper);
+      } else {
+        window.addEventListener("resize", resizeCanvas, { passive: true });
+      }
+      resizeCanvas();
+    })();
+  </script>
+</body>
+</html>
