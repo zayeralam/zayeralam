@@ -115,12 +115,14 @@ I’m learning by reading real codebases, understanding how projects are maintai
 ## Contribution map
 
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zayeralam/zayeralam/output/contribution-fx-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zayeralam/zayeralam/output/contribution-fx.svg" />
-    <img alt="Animated green contribution map with ripple effects" src="https://raw.githubusercontent.com/zayeralam/zayeralam/output/contribution-fx.svg" width="100%" />
-  </picture>
-  <sub>Animated contribution activity · refreshed daily</sub>
+  <a href="https://zayeralam.github.io/zayeralam/contribution-map/" title="Open the interactive liquid-glass contribution map">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zayeralam/zayeralam/output/contribution-fx-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zayeralam/zayeralam/output/contribution-fx.svg" />
+      <img alt="Animated green contribution map — click to open the interactive liquid-glass version" src="https://raw.githubusercontent.com/zayeralam/zayeralam/output/contribution-fx.svg" width="100%" />
+    </picture>
+  </a>
+  <sub>Animated contribution activity · hover for liquid-glass effects · click to explore</sub>
 </div>
 
 ---
