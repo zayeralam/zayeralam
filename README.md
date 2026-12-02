@@ -1,178 +1,164 @@
 <div align="center">
 
 <a href="https://github.com/zayeralam">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=210&color=0:171717,100:383838&text=Mohammed%20Zayer%20Alam&fontColor=F5F5F5&fontSize=40&fontAlignY=37&desc=Computer%20Science%20%7C%20Building%20to%20understand&descAlignY=57&descSize=15&animation=fadeIn" width="100%" alt="Mohammed Zayer Alam — Computer Science"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:111111,100:343A40&text=Mohammed%20Zayer%20Alam&fontColor=F5F5F5&fontSize=42&fontAlignY=36&desc=SOFTWARE%20ENGINEERING%20%7C%20SYSTEMS%20%7C%20PRODUCTS&descAlignY=57&descSize=13&animation=fadeIn" width="100%" alt="Mohammed Zayer Alam — Software Engineering, Systems and Products"/>
 </a>
 
-<a href="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=16&duration=2600&pause=850&color=9CA3AF&center=true&vCenter=true&width=760&lines=Curious+about+how+software+works+under+the+hood.;Learning+through+building%2C+testing%2C+and+iteration.;Exploring+systems%2C+developer+tools%2C+and+open+source.;One+project+at+a+time.">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=16&duration=2600&pause=850&color=9CA3AF&center=true&vCenter=true&width=760&lines=Curious+about+how+software+works+under+the+hood.;Learning+through+building%2C+testing%2C+and+iteration.;Exploring+systems%2C+developer+tools%2C+and+open+source.;One+project+at+a+time." alt="Animated introduction"/>
+<a href="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=2600&pause=900&color=ADB5BD&center=true&vCenter=true&width=820&lines=Understanding+systems%2C+then+building+them.;Backend+%7C+Systems+%7C+Full-stack+%7C+Open+source;From+technical+ideas+to+useful%2C+reliable+software.;Learning+by+shipping%2C+measuring%2C+and+improving.">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=2600&pause=900&color=ADB5BD&center=true&vCenter=true&width=820&lines=Understanding+systems%2C+then+building+them.;Backend+%7C+Systems+%7C+Full-stack+%7C+Open+source;From+technical+ideas+to+useful%2C+reliable+software.;Learning+by+shipping%2C+measuring%2C+and+improving." alt="Animated engineering focus"/>
 </a>
 
 <p>
-  <a href="https://github.com/zayeralam"><img src="https://img.shields.io/badge/GitHub-zayeralam-242424?style=flat-square&logo=github&logoColor=white" alt="GitHub profile"/></a>
-  <a href="https://www.linkedin.com/in/mohammed-zayer-alam-02ab5b3a6/"><img src="https://img.shields.io/badge/LinkedIn-Connect-242424?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn profile"/></a>
-  <a href="https://github.com/zayeralam?tab=repositories"><img src="https://img.shields.io/badge/Repositories-Explore-444444?style=flat-square&logo=github" alt="Explore repositories"/></a>
-  <a href="https://github.com/zayeralam?tab=overview"><img src="https://img.shields.io/badge/Profile-Activity-555555?style=flat-square&logo=github" alt="GitHub activity"/></a>
+  <a href="https://github.com/zayeralam"><img src="https://img.shields.io/badge/GitHub-zayeralam-343A40?style=flat-square&logo=github&logoColor=white" alt="GitHub"/></a>
+  <a href="https://www.linkedin.com/in/mohammed-zayer-alam-02ab5b3a6/"><img src="https://img.shields.io/badge/LinkedIn-Connect-343A40?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <a href="https://github.com/zayeralam?tab=repositories"><img src="https://img.shields.io/badge/Explore-Repositories-343A40?style=flat-square&logo=github&logoColor=white" alt="Repositories"/></a>
+  <img src="https://img.shields.io/github/followers/zayeralam?label=Followers&style=flat-square&color=343A40&logo=github" alt="GitHub followers"/>
 </p>
 
 </div>
 
 ---
 
-## About
+## Engineering, not just code.
 
-I'm a Computer Science student interested in understanding how software is designed, built, and made reliable — not just how to use it.
+I'm a Computer Science student interested in how software works beneath the surface: how systems are structured, how components communicate, where failures happen, and what makes a product dependable.
 
-I spend my time learning, experimenting, and turning ideas into projects. I'm especially interested in systems, developer tools, problem-solving, and open-source collaboration.
+I learn by building. My work spans backend development, systems-oriented experiments, full-stack projects, and open-source exploration. I care about understanding the trade-offs behind an implementation—not just getting a feature to run.
 
-I'm still early in the journey. The goal is simple: keep learning, build useful things, understand the trade-offs, and improve through real work.
+I'm also interested in the product side of engineering: identifying useful problems, shaping practical solutions, and taking ideas through design and implementation into software people can use.
 
-## Current interests
+## Areas I work across
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Engineering</strong><br/><br/>
-      • How software works under the hood<br/>
-      • Data structures and problem-solving<br/>
-      • Backend systems and developer tooling<br/>
-      • Reliability, testing, and security fundamentals
-    </td>
-    <td width="50%" valign="top">
-      <strong>Learning and using</strong><br/><br/>
-      • Java and object-oriented programming<br/>
-      • Python and Rust through project work<br/>
-      • TypeScript and web fundamentals<br/>
-      • Git, GitHub, and open-source workflows
-    </td>
-  </tr>
-</table>
+<div align="center">
 
-## Selected work
+<img src="https://img.shields.io/badge/Software_Engineering-343A40?style=for-the-badge" alt="Software Engineering"/>
+<img src="https://img.shields.io/badge/Backend_Development-343A40?style=for-the-badge" alt="Backend Development"/>
+<img src="https://img.shields.io/badge/Systems_%26_Infrastructure-343A40?style=for-the-badge" alt="Systems and Infrastructure"/>
+<img src="https://img.shields.io/badge/Full--stack_Development-343A40?style=for-the-badge" alt="Full-stack Development"/>
+<img src="https://img.shields.io/badge/Open--source-343A40?style=for-the-badge" alt="Open source"/>
 
-A selection of projects and experiments. Descriptions reflect the current project scope; early-stage work is labelled honestly.
+</div>
+
+## Selected engineering work
+
+Projects are presented with their current scope. Experimental work is labelled as such; repositories contain the implementation and ongoing changes.
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/zayeralam/rewind-ai">rewind-ai</a></h3>
-      <a href="https://github.com/zayeralam/rewind-ai"><img src="https://img.shields.io/github/stars/zayeralam/rewind-ai?style=flat-square&color=555555&label=stars" alt="rewind-ai stars"/></a>
+      <a href="https://github.com/zayeralam/rewind-ai"><img src="https://img.shields.io/github/stars/zayeralam/rewind-ai?style=flat-square&color=343A40&label=stars" alt="rewind-ai stars"/></a>
       <p>Deterministic replay and low-latency guardrails for Python AI agents, backed by a Rust engine and SQLite WAL.</p>
-      <sub>Python · Rust · SQLite</sub>
+      <p><sub><strong>Focus</strong> · Replay · Runtime guardrails · Persistence</sub></p>
+      <a href="https://github.com/zayeralam/rewind-ai">Inspect source and implementation →</a>
     </td>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/zayeralam/Relay">Relay</a></h3>
-      <a href="https://github.com/zayeralam/Relay"><img src="https://img.shields.io/github/stars/zayeralam/Relay?style=flat-square&color=555555&label=stars" alt="Relay stars"/></a>
-      <p>An experimental, open-source workflow automation project exploring visual workflows, extensibility, and self-hosting.</p>
-      <sub>TypeScript · Node.js · Early-stage prototype</sub>
+      <a href="https://github.com/zayeralam/Relay"><img src="https://img.shields.io/github/stars/zayeralam/Relay?style=flat-square&color=343A40&label=stars" alt="Relay stars"/></a>
+      <p>An experimental open-source workflow automation platform exploring visual workflows, extensibility, and self-hosting.</p>
+      <p><sub><strong>Focus</strong> · TypeScript · Node.js · Workflow design</sub></p>
+      <a href="https://github.com/zayeralam/Relay">Inspect the prototype and roadmap →</a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/zayeralam/AFTERSTATE">AFTERSTATE</a></h3>
-      <a href="https://github.com/zayeralam/AFTERSTATE"><img src="https://img.shields.io/github/stars/zayeralam/AFTERSTATE?style=flat-square&color=555555&label=stars" alt="AFTERSTATE stars"/></a>
+      <a href="https://github.com/zayeralam/AFTERSTATE"><img src="https://img.shields.io/github/stars/zayeralam/AFTERSTATE?style=flat-square&color=343A40&label=stars" alt="AFTERSTATE stars"/></a>
       <p>A local-first commitment tracker with status visibility, rule-based risk indicators, and an activity trail.</p>
-      <sub>JavaScript · Node.js · Local-first</sub>
+      <p><sub><strong>Focus</strong> · Local-first software · Status tracking</sub></p>
+      <a href="https://github.com/zayeralam/AFTERSTATE">Inspect source and project details →</a>
     </td>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/zayeralam/FromZero">FromZero</a></h3>
-      <a href="https://github.com/zayeralam/FromZero"><img src="https://img.shields.io/github/stars/zayeralam/FromZero?style=flat-square&color=555555&label=stars" alt="FromZero stars"/></a>
-      <p>A lightweight build-your-own-X explorer with search, filters, category navigation, and live README retrieval.</p>
-      <sub>HTML · CSS · JavaScript</sub>
+      <a href="https://github.com/zayeralam/FromZero"><img src="https://img.shields.io/github/stars/zayeralam/FromZero?style=flat-square&color=343A40&label=stars" alt="FromZero stars"/></a>
+      <p>A build-your-own-X explorer with category navigation, language filters, search, sorting, and live README retrieval.</p>
+      <p><sub><strong>Focus</strong> · Web development · Search · UX</sub></p>
+      <a href="https://github.com/zayeralam/FromZero">Explore the project →</a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3><a href="https://github.com/zayeralam/rbs.java">ServeDesk</a></h3>
-      <a href="https://github.com/zayeralam/rbs.java"><img src="https://img.shields.io/github/stars/zayeralam/rbs.java?style=flat-square&color=555555&label=stars" alt="ServeDesk stars"/></a>
+      <h3><a href="https://github.com/zayeralam/rbs.java">ServeDesk — Restaurant Billing System</a></h3>
+      <a href="https://github.com/zayeralam/rbs.java"><img src="https://img.shields.io/github/stars/zayeralam/rbs.java?style=flat-square&color=343A40&label=stars" alt="ServeDesk stars"/></a>
       <p>A Java console application for restaurant billing and order handling.</p>
-      <sub>Java · OOP</sub>
+      <p><sub><strong>Focus</strong> · Java · Object-oriented programming</sub></p>
+      <a href="https://github.com/zayeralam/rbs.java">View the repository →</a>
     </td>
     <td width="50%" valign="top">
-      <h3><a href="https://github.com/zayeralam?tab=repositories">More experiments</a></h3>
-      <p>Small builds, learning projects, and ongoing experiments across my repositories.</p>
-      <sub><a href="https://github.com/zayeralam?tab=repositories">Browse all repositories →</a></sub>
+      <h3><a href="https://github.com/zayeralam?tab=repositories">More work</a></h3>
+      <p>Additional experiments, learning projects, and repositories are available on my GitHub profile.</p>
+      <p><sub><strong>Browse</strong> · Source · Documentation · Project history</sub></p>
+      <a href="https://github.com/zayeralam?tab=repositories">Browse all repositories →</a>
     </td>
   </tr>
 </table>
 
-## Open-source contribution
+## Open-source
 
 <a href="https://github.com/llvm/llvm-project/pull/217326">
-  <img src="https://img.shields.io/badge/LLVM-ClangIR%20%7C%20X86-333333?style=flat-square&logo=llvm&logoColor=white" alt="LLVM ClangIR contribution"/>
+  <img src="https://img.shields.io/badge/LLVM-ClangIR_%2F_X86-343A40?style=flat-square&logo=llvm&logoColor=white" alt="LLVM ClangIR X86"/>
 </a>
 
 Worked on support for the `vfmadd` and `vfmaddsub` builtins in ClangIR's X86 support.
 
-<a href="https://github.com/llvm/llvm-project/pull/217326">View the LLVM pull request →</a>
+<a href="https://github.com/llvm/llvm-project/pull/217326">Review the LLVM pull request →</a>
+
+## Technical toolkit
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/Java-343A40?style=flat-square&logo=openjdk&logoColor=white" alt="Java"/>
+<img src="https://img.shields.io/badge/Python-343A40?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+<img src="https://img.shields.io/badge/Rust-343A40?style=flat-square&logo=rust&logoColor=white" alt="Rust"/>
+<img src="https://img.shields.io/badge/TypeScript-343A40?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"/>
+<img src="https://img.shields.io/badge/HTML5-343A40?style=flat-square&logo=html5&logoColor=white" alt="HTML5"/>
+<img src="https://img.shields.io/badge/CSS3-343A40?style=flat-square&logo=css3&logoColor=white" alt="CSS3"/>
+<img src="https://img.shields.io/badge/Git-343A40?style=flat-square&logo=git&logoColor=white" alt="Git"/>
+<img src="https://img.shields.io/badge/GitHub-343A40?style=flat-square&logo=github&logoColor=white" alt="GitHub"/>
+
+</div>
 
 ## GitHub activity
 
 <div align="center">
 
 <a href="https://github.com/zayeralam?tab=overview#contributions-calendar">
-  <img src="https://ghchart.rshah.org/7D8590/zayeralam" width="100%" alt="Live-updating contribution calendar for zayeralam; open GitHub for the native interactive calendar"/>
+  <img src="https://ghchart.rshah.org/7D8590/zayeralam" width="100%" alt="GitHub contribution calendar — open the native profile for interactive day details"/>
 </a>
 
 <p>
-  <a href="https://github.com/zayeralam?tab=overview"><img src="https://img.shields.io/badge/Contribution%20calendar-Open%20interactive%20view-343A40?style=flat-square&logo=github&logoColor=white" alt="Open interactive GitHub contribution calendar"/></a>
-  <a href="https://github.com/zayeralam?tab=repositories"><img src="https://img.shields.io/badge/Public%20repositories-Explore-343A40?style=flat-square&logo=github&logoColor=white" alt="Explore public repositories"/></a>
+  <a href="https://github.com/zayeralam?tab=overview"><img src="https://img.shields.io/badge/Explore-Interactive%20contribution%20history-343A40?style=flat-square&logo=github&logoColor=white" alt="Open interactive contribution history"/></a>
+  <a href="https://github.com/zayeralam?tab=repositories"><img src="https://img.shields.io/badge/Explore-Public%20repositories-343A40?style=flat-square&logo=github&logoColor=white" alt="Open public repositories"/></a>
+  <a href="https://github.com/zayeralam?tab=achievements"><img src="https://img.shields.io/badge/View-Official%20achievements-343A40?style=flat-square&logo=github&logoColor=white" alt="View official GitHub achievements"/></a>
 </p>
 
 <a href="https://github.com/zayeralam">
-  <img src="https://img.shields.io/github/followers/zayeralam?label=followers&style=flat-square&color=343A40&logo=github" alt="Live GitHub follower count"/>
+  <img src="https://img.shields.io/github/followers/zayeralam?label=followers&style=flat-square&color=343A40&logo=github" alt="Live GitHub followers"/>
 </a>
 <a href="https://github.com/zayeralam?tab=repositories">
-  <img src="https://img.shields.io/github/stars/zayeralam?label=total%20stars&style=flat-square&color=343A40&logo=github" alt="Live total repository stars"/>
+  <img src="https://img.shields.io/github/stars/zayeralam?label=total%20stars&style=flat-square&color=343A40&logo=github" alt="Live GitHub repository stars"/>
 </a>
 
-<sub>The calendar image refreshes from public contribution data. Click it to open GitHub's native calendar, where each day is interactive and the exact contribution history is available.</sub>
-
-</div>
-
-## GitHub achievements
-
-<div align="center">
-
-<a href="https://github.com/zayeralam?tab=achievements">
-  <img src="https://img.shields.io/badge/Official%20achievements-View%20on%20GitHub-343A40?style=flat-square&logo=github&logoColor=white" alt="View official GitHub achievements"/>
-</a>
-
-<a href="https://github.com/zayeralam?tab=overview">
-  <img src="https://img.shields.io/badge/Contribution%20history-View%20on%20GitHub-343A40?style=flat-square&logo=github&logoColor=white" alt="View official GitHub contribution history"/>
-</a>
-
-<sub>Achievement badges are awarded by GitHub. This section links to the official profile instead of displaying unverified or community-generated trophies.</sub>
-
-</div>
-
-## Technology badges
-
-<div align="center">
-
-<img src="https://img.shields.io/badge/Java-242424?style=flat-square&logo=openjdk&logoColor=white" alt="Java"/>
-<img src="https://img.shields.io/badge/Python-242424?style=flat-square&logo=python&logoColor=white" alt="Python"/>
-<img src="https://img.shields.io/badge/Rust-242424?style=flat-square&logo=rust&logoColor=white" alt="Rust"/>
-<img src="https://img.shields.io/badge/TypeScript-242424?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"/>
-<img src="https://img.shields.io/badge/HTML5-242424?style=flat-square&logo=html5&logoColor=white" alt="HTML5"/>
-<img src="https://img.shields.io/badge/CSS3-242424?style=flat-square&logo=css3&logoColor=white" alt="CSS3"/>
-<img src="https://img.shields.io/badge/Git-242424?style=flat-square&logo=git&logoColor=white" alt="Git"/>
-<img src="https://img.shields.io/badge/GitHub-242424?style=flat-square&logo=github&logoColor=white" alt="GitHub"/>
+<sub>Contribution image and counters are refreshed by external services and may be cached. GitHub's native profile is the source of truth for interactive contribution details and official achievements.</sub>
 
 </div>
 
 <details>
-  <summary><strong>How I approach building</strong></summary>
+  <summary><strong>Engineering interests</strong></summary>
   <br/>
-  I like understanding the reasoning behind a system: its boundaries, trade-offs, failure cases, and the details that make it dependable. I try to keep projects honest about what works, what is experimental, and what still needs doing.
-  <br/><br/>
-  Every project is a chance to learn something properly, improve my engineering habits, and contribute where I can.
+  Backend architecture, systems and infrastructure, developer tooling, software reliability, testing, security fundamentals, data structures, and product-oriented engineering.
 </details>
 
 <details>
-  <summary><strong>Find me around the web</strong></summary>
+  <summary><strong>How I think about products</strong></summary>
   <br/>
-  • <a href="https://github.com/zayeralam">GitHub — projects and contributions</a><br/>
+  Good software starts with a real problem. I am interested in understanding the people and constraints around that problem, shaping a useful solution, and working through the engineering required to make it dependable. I want to keep building with that end-to-end perspective.
+</details>
+
+<details>
+  <summary><strong>Connect</strong></summary>
+  <br/>
+  • <a href="https://github.com/zayeralam">GitHub — code, projects, and contributions</a><br/>
   • <a href="https://www.linkedin.com/in/mohammed-zayer-alam-02ab5b3a6/">LinkedIn — professional profile</a>
 </details>
 
@@ -180,13 +166,14 @@ Worked on support for the `vfmadd` and `vfmaddsub` builtins in ClangIR's X86 sup
 
 <div align="center">
 
-<strong>Build. Understand. Improve. Repeat.</strong>
+<strong>Understand the problem. Build the system. Make it useful.</strong>
 
-<sub>Thanks for stopping by.</sub>
+<sub>Always learning. Always building.</sub>
 
 </div>
 
 <!--
-Contribution calendar imagery is provided by a third-party SVG service and may be cached or temporarily unavailable.
-GitHub's native profile is the authoritative interactive source for contribution history and official achievements.
+GitHub profile READMEs do not execute arbitrary JavaScript. Animation is limited to supported animated images.
+Interactive behavior is provided through links and expandable sections.
+External images and counters can be cached or unavailable; the native GitHub profile is authoritative.
 -->
