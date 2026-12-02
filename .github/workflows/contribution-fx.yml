@@ -1,0 +1,38 @@
+name: Generate animated contribution map
+
+on:
+  schedule:
+    - cron: "17 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-animation
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    name: Generate green ripple animation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Generate light and dark animated SVGs
+        uses: Sur1ive/contribution-fx@v1
+        with:
+          github_user_name: zayeralam
+          outputs: |
+            dist/contribution-fx.svg?theme=ripple&palette=github
+            dist/contribution-fx-dark.svg?theme=ripple&palette=github&mode=dark
+
+      - name: Publish generated SVGs
+        uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
