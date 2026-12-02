@@ -111,54 +111,53 @@ Worked on support for the `vfmadd` and `vfmaddsub` builtins in ClangIR's X86 sup
 <div align="center">
 
 <a href="https://github.com/zayeralam?tab=overview#contributions-calendar">
-  <img src="https://ghchart.rshah.org/9CA3AF/zayeralam" width="98%" alt="Live GitHub contribution calendar for zayeralam"/>
+  <img src="https://ghchart.rshah.org/7D8590/zayeralam" width="100%" alt="Live-updating contribution calendar for zayeralam; open GitHub for the native interactive calendar"/>
 </a>
 
-<sub>Select the calendar to open the GitHub profile and inspect the native contribution history.</sub>
-
-<a href="https://github.com/zayeralam?tab=overview#contributions-calendar">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=zayeralam&custom_title=Contribution%20Activity&bg_color=00000000&color=9CA3AF&line=9CA3AF&point=E5E7EB&area=true&area_color=6B7280&hide_border=true&radius=8" width="98%" alt="GitHub contribution activity graph with day-level chart details"/>
-</a>
-
-<a href="https://github.com/zayeralam">
-  <img src="https://github-readme-stats.vercel.app/api?username=zayeralam&show_icons=true&include_all_commits=true&rank_icon=github&hide_border=true&bg_color=00000000&title_color=E5E7EB&text_color=9CA3AF&icon_color=9CA3AF" height="175" alt="GitHub statistics"/>
-</a>
-<a href="https://github.com/zayeralam">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=zayeralam&layout=compact&langs_count=8&hide_border=true&bg_color=00000000&title_color=E5E7EB&text_color=9CA3AF" height="175" alt="Most used languages"/>
-</a>
+<p>
+  <a href="https://github.com/zayeralam?tab=overview"><img src="https://img.shields.io/badge/Contribution%20calendar-Open%20interactive%20view-343A40?style=flat-square&logo=github&logoColor=white" alt="Open interactive GitHub contribution calendar"/></a>
+  <a href="https://github.com/zayeralam?tab=repositories"><img src="https://img.shields.io/badge/Public%20repositories-Explore-343A40?style=flat-square&logo=github&logoColor=white" alt="Explore public repositories"/></a>
+</p>
 
 <a href="https://github.com/zayeralam">
-  <img src="https://streak-stats.demolab.com?user=zayeralam&hide_border=true&background=00000000&ring=9CA3AF&fire=9CA3AF&currStreakLabel=9CA3AF&sideLabels=9CA3AF&dates=777777&currStreakNum=E5E7EB&sideNums=E5E7EB" alt="GitHub contribution streak"/>
+  <img src="https://img.shields.io/github/followers/zayeralam?label=followers&style=flat-square&color=343A40&logo=github" alt="Live GitHub follower count"/>
 </a>
+<a href="https://github.com/zayeralam?tab=repositories">
+  <img src="https://img.shields.io/github/stars/zayeralam?label=total%20stars&style=flat-square&color=343A40&logo=github" alt="Live total repository stars"/>
+</a>
+
+<sub>The calendar image refreshes from public contribution data. Click it to open GitHub's native calendar, where each day is interactive and the exact contribution history is available.</sub>
 
 </div>
 
-## Achievements and profile trophies
+## GitHub achievements
 
 <div align="center">
 
-<a href="https://github.com/zayeralam">
-  <img src="https://github-profile-trophy.vercel.app/?username=zayeralam&theme=flat&no-frame=true&no-bg=true&column=7&margin-w=8&margin-h=8" width="100%" alt="GitHub profile trophies based on public activity"/>
+<a href="https://github.com/zayeralam?tab=achievements">
+  <img src="https://img.shields.io/badge/Official%20achievements-View%20on%20GitHub-343A40?style=flat-square&logo=github&logoColor=white" alt="View official GitHub achievements"/>
 </a>
 
-</div>
+<a href="https://github.com/zayeralam?tab=overview">
+  <img src="https://img.shields.io/badge/Contribution%20history-View%20on%20GitHub-343A40?style=flat-square&logo=github&logoColor=white" alt="View official GitHub contribution history"/>
+</a>
 
-<p align="center">
-  <a href="https://github.com/zayeralam?tab=overview"><strong>View official GitHub profile achievements and contribution history →</strong></a>
-</p>
+<sub>Achievement badges are awarded by GitHub. This section links to the official profile instead of displaying unverified or community-generated trophies.</sub>
+
+</div>
 
 ## Technology badges
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/Java-242424?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java"/>
-<img src="https://img.shields.io/badge/Python-242424?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-<img src="https://img.shields.io/badge/Rust-242424?style=for-the-badge&logo=rust&logoColor=white" alt="Rust"/>
-<img src="https://img.shields.io/badge/TypeScript-242424?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
-<img src="https://img.shields.io/badge/HTML5-242424?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5"/>
-<img src="https://img.shields.io/badge/CSS3-242424?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3"/>
-<img src="https://img.shields.io/badge/Git-242424?style=for-the-badge&logo=git&logoColor=white" alt="Git"/>
-<img src="https://img.shields.io/badge/GitHub-242424?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
+<img src="https://img.shields.io/badge/Java-242424?style=flat-square&logo=openjdk&logoColor=white" alt="Java"/>
+<img src="https://img.shields.io/badge/Python-242424?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+<img src="https://img.shields.io/badge/Rust-242424?style=flat-square&logo=rust&logoColor=white" alt="Rust"/>
+<img src="https://img.shields.io/badge/TypeScript-242424?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"/>
+<img src="https://img.shields.io/badge/HTML5-242424?style=flat-square&logo=html5&logoColor=white" alt="HTML5"/>
+<img src="https://img.shields.io/badge/CSS3-242424?style=flat-square&logo=css3&logoColor=white" alt="CSS3"/>
+<img src="https://img.shields.io/badge/Git-242424?style=flat-square&logo=git&logoColor=white" alt="Git"/>
+<img src="https://img.shields.io/badge/GitHub-242424?style=flat-square&logo=github&logoColor=white" alt="GitHub"/>
 
 </div>
 
@@ -188,7 +187,6 @@ Worked on support for the `vfmadd` and `vfmaddsub` builtins in ClangIR's X86 sup
 </div>
 
 <!--
-Live widgets are supplied by third-party services and may be cached, rate-limited, or temporarily unavailable.
-GitHub's own profile page remains the authoritative source for contribution history and official achievements.
-GitHub profile trophies are community-generated summaries, not official GitHub-issued achievement badges.
+Contribution calendar imagery is provided by a third-party SVG service and may be cached or temporarily unavailable.
+GitHub's native profile is the authoritative interactive source for contribution history and official achievements.
 -->
