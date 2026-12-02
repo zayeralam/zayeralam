@@ -1,0 +1,71 @@
+name: Update animated contribution graph
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/generate_contribution_graph.py"
+      - ".github/workflows/contribution-graph.yml"
+      - "README.md"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-graph
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install image renderer
+        run: python -m pip install --disable-pip-version-check "Pillow==11.1.0"
+
+      - name: Generate animated calendar from GitHub contribution data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/generate_contribution_graph.py --output /tmp/contribution-graph.gif
+
+      - name: Publish generated image to the profile-assets branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin profile-assets >/dev/null 2>&1; then
+            git fetch origin profile-assets
+            git switch --track origin/profile-assets
+          else
+            git switch --orphan profile-assets
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          mkdir -p assets
+          cp /tmp/contribution-graph.gif assets/contribution-graph.gif
+          git add assets/contribution-graph.gif
+
+          if git diff --cached --quiet; then
+            echo "Contribution graph is unchanged."
+            exit 0
+          fi
+
+          git commit -m "chore: refresh animated contribution graph"
+          git push origin HEAD:profile-assets
