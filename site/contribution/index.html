@@ -10,7 +10,7 @@
     :root {
       color-scheme: dark;
       --green: #39d353;
-      --green-bright: #7dff9a;
+      --green-bright: #a0ffb2;
       --surface: rgba(10, 22, 15, .82);
       --muted: #9db5a3;
     }
@@ -25,8 +25,8 @@
       overflow-x: hidden;
       color: #eaffed;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(25, 115, 52, .22), transparent 48%),
-        radial-gradient(ellipse at 8% 82%, rgba(24, 94, 48, .14), transparent 38%),
+        radial-gradient(ellipse at 50% 0%, rgba(25, 155, 62, .34), transparent 48%),
+        radial-gradient(ellipse at 8% 82%, rgba(24, 130, 58, .22), transparent 38%),
         linear-gradient(145deg, #050b07 0%, #08130c 52%, #030805 100%);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
@@ -76,7 +76,7 @@
       isolation: isolate;
       overflow: hidden;
       padding: clamp(16px, 3vw, 30px);
-      border: 1px solid rgba(113, 255, 147, .22);
+      border: 1px solid rgba(113, 255, 147, .34);
       border-radius: 24px;
       background:
         linear-gradient(135deg, rgba(20, 49, 29, .72), rgba(5, 14, 8, .9) 58%),
@@ -84,7 +84,7 @@
       box-shadow:
         0 28px 100px rgba(0, 0, 0, .48),
         0 0 0 1px rgba(57, 211, 83, .06) inset,
-        0 0 55px rgba(25, 180, 70, .09);
+        0 0 72px rgba(25, 210, 70, .18), 0 0 130px rgba(25, 180, 70, .10);
       animation: frame-breathe 7s ease-in-out infinite;
     }
     .frame::before {
@@ -110,7 +110,7 @@
       position: relative;
       z-index: 0;
       height: auto;
-      filter: saturate(1.48) contrast(1.06) brightness(1.06);
+      filter: saturate(1.82) contrast(1.08) brightness(1.10) drop-shadow(0 0 8px rgba(57, 211, 83, .16));
       transform: translateZ(0);
     }
     #ripple-canvas {
@@ -136,10 +136,10 @@
       transform: translate(-50%, -50%) scale(.72);
       background:
         radial-gradient(circle at 34% 28%, rgba(235, 255, 240, .28), transparent 35%),
-        radial-gradient(circle, rgba(63, 255, 111, .16), rgba(21, 155, 65, .08) 58%, transparent 72%);
+        radial-gradient(circle, rgba(63, 255, 111, .24), rgba(21, 155, 65, .08) 58%, transparent 72%);
       box-shadow:
-        0 0 24px rgba(57, 211, 83, .26),
-        0 0 54px rgba(57, 211, 83, .16),
+        0 0 30px rgba(57, 211, 83, .38),
+        0 0 72px rgba(57, 211, 83, .24),
         inset 0 0 22px rgba(225, 255, 232, .12);
       backdrop-filter: blur(2px) saturate(1.9);
       -webkit-backdrop-filter: blur(2px) saturate(1.9);
@@ -285,8 +285,8 @@
 
         if (active) {
           const glow = context.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 110);
-          glow.addColorStop(0, "rgba(119, 255, 151, .20)");
-          glow.addColorStop(.34, "rgba(57, 211, 83, .10)");
+          glow.addColorStop(0, "rgba(119, 255, 151, .30)");
+          glow.addColorStop(.34, "rgba(57, 211, 83, .17)");
           glow.addColorStop(1, "rgba(57, 211, 83, 0)");
           context.fillStyle = glow;
           context.fillRect(pointer.x - 110, pointer.y - 110, 220, 220);
